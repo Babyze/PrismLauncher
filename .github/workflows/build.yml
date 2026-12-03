@@ -52,14 +52,10 @@ jobs:
       - uses: ilammy/msvc-dev-cmd@v1
         if: runner.os == 'Windows'
 
-      - name: Install deps (Windows)
-        if: runner.os == 'Windows'
-        run: |
-          choco install ninja -y
-          C:\vcpkg\vcpkg.exe install --triplet x64-windows ecm cmark zlib libarchive libqrencode tomlplusplus
-
       - name: Configure (Windows)
         if: runner.os == 'Windows'
+        env:
+          VCPKG_ROOT: C:\vcpkg
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=install -DLauncher_BUILD_PLATFORM=github -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
 
       # ---------- Common ----------
